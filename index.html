@@ -1,24 +1,64 @@
 <!doctype html>
 <html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bodega 13 · Rompecabezas de almacén</title>
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="estilos.css">
-</head>
-<body>
-<main>
-<header><h1><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ffb640" d="M1 9h4V7h4V5h4V3h6v2h4v2h4v2h4v20h-5V13H6v16H1zM8 21h7v8H8zm9 0h7v8h-7zm-5-9h8v7h-8z"/></svg>BODEGA <em>13</em></h1><button id="ayuda">? Cómo jugar</button></header>
-<section aria-label="Estado del juego"><div><small id="nivel"></small><b id="nombre"></b></div><div><small>En meta</small><b id="cajas"></b></div><div><small>Movimientos</small><b id="pasos"></b></div></section>
-<article>
-<canvas width="352" height="256" aria-label="Almacén con cajas de madera y destinos turquesa"></canvas>
-<aside hidden><small id="etiqueta"></small><h2></h2><div id="texto"></div><button id="accion"></button></aside>
-</article>
-<footer><span><kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> o <kbd>WASD</kbd></span><button id="undo">↶ Deshacer</button><button id="reset">Reiniciar [R]</button></footer>
-<nav aria-label="Mover"><button data-dir="L">←</button><button data-dir="U">↑</button><button data-dir="D">↓</button><button data-dir="R">→</button></nav>
-</main>
-<script src="vendor/kontra.min.js"></script>
-<script src="motor.js"></script>
-<script src="juego.js"></script>
-</body></html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bodega 13 · Rompecabezas de almacén</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path fill="#ffb640" d="M1 9h4V7h4V5h4V3h6v2h4v2h4v2h4v20h-5V13H6v16H1zM8 21h7v8H8zm9 0h7v8h-7zm-5-9h8v7h-8z"/>
+          </svg>
+          BODEGA <em>13</em>
+        </h1>
+        <button id="ayuda" disabled>? Cómo jugar</button>
+      </header>
+
+      <!-- Estos datos se actualizan desde main.js cada vez que me muevo. -->
+      <section aria-label="Estado del juego">
+        <div><small id="nivel"></small><b id="nombre"></b></div>
+        <div><small>En meta</small><b id="cajas"></b></div>
+        <div><small>Movimientos</small><b id="pasos"></b></div>
+      </section>
+
+      <!-- Escenario del juego. Cada una de las 11 x 8 casillas mide 32 píxeles. -->
+      <article>
+        <canvas id="gameCanvas" width="352" height="256" aria-label="Tablero del almacén"></canvas>
+        <aside>
+          <small>Bodega 13</small>
+          <h2 id="titulo">Cargando gráficos…</h2>
+          <div id="texto"></div>
+          <button id="btnIniciar" disabled>Iniciar juego</button>
+        </aside>
+      </article>
+
+      <!-- Controles para la compu y para el celular -->
+      <div class="controles">
+        <span><kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> o <kbd>WASD</kbd></span>
+        <button id="undo" disabled>↶ Deshacer</button>
+        <button id="reset" disabled>Reiniciar [R]</button>
+      </div>
+      <nav aria-label="Mover">
+        <button data-dir="L">←</button>
+        <button data-dir="U">↑</button>
+        <button data-dir="D">↓</button>
+        <button data-dir="R">→</button>
+      </nav>
+
+      <!-- Abro el registro para ver qué pasó sin tener que abrir la consola. -->
+      <details>
+        <summary>Registro de eventos</summary>
+        <textarea id="logEventos" aria-label="Registro de eventos" readonly></textarea>
+      </details>
+    </main>
+
+    <!-- Primero cargo Kontra desde mi carpeta para poder jugar sin internet. -->
+    <script src="vendor/kontra.min.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
